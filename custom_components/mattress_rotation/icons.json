@@ -1,0 +1,31 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "rotation_due": {
+        "default": "mdi:bed-outline",
+        "state": { "on": "mdi:bed-clock" }
+      }
+    },
+    "button": {
+      "mark_rotated": { "default": "mdi:rotate-3d-variant" }
+    },
+    "date": {
+      "last_rotated": { "default": "mdi:calendar-check" }
+    },
+    "number": {
+      "rotation_interval": { "default": "mdi:calendar-refresh" }
+    },
+    "select": {
+      "position": { "default": "mdi:bed-outline" }
+    },
+    "sensor": {
+      "next_rotation": { "default": "mdi:calendar-clock" },
+      "days_until_rotation": { "default": "mdi:timer-sand" },
+      "next_position": { "default": "mdi:bed" },
+      "next_action": {
+        "default": "mdi:rotate-3d-variant",
+        "state": { "rotate": "mdi:rotate-3d-variant", "flip": "mdi:flip-vertical" }
+      }
+    }
+  }
+}

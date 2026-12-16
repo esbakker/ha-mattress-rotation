@@ -1,0 +1,13 @@
+{
+  "domain": "mattress_rotation",
+  "name": "Mattress Rotation",
+  "codeowners": ["@esbakker"],
+  "config_flow": true,
+  "dependencies": ["tag"],
+  "documentation": "https://github.com/esbakker/ha-mattress-rotation",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/esbakker/ha-mattress-rotation/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

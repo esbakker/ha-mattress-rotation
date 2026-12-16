@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Matras toevoegen",
+        "description": "Geef de matras een naam, bijvoorbeeld 'Slaapkamer'.",
+        "data": {
+          "name": "Naam",
+          "two_sided": "Dubbelzijdig (kan omgekeerd worden)",
+          "interval_weeks": "Draai-interval (weken)"
+        },
+        "data_description": {
+          "two_sided": "Aan: 4 posities (draaien en omkeren). Uit: 2 posities (alleen draaien).",
+          "interval_weeks": "Om de hoeveel weken de matras gedraaid moet worden."
+        }
+      },
+      "current": {
+        "title": "Huidige situatie",
+        "description": "Hoe ligt de matras nu en wanneer is hij voor het laatst gedraaid?",
+        "data": {
+          "position": "Huidige positie",
+          "last_rotated": "Laatst gedraaid",
+          "nfc_tag": "NFC-tag"
+        },
+        "data_description": {
+          "nfc_tag": "Optioneel. Als je deze tag scant, wordt de matras als gedraaid geregistreerd. Tags beheer je via Instellingen → Tags."
+        }
+      }
+    },
+    "error": {
+      "name_empty": "Vul een naam in."
+    },
+    "abort": {
+      "already_configured": "Er bestaat al een matras met deze naam."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NFC-tag",
+        "description": "Optioneel. Als je deze tag scant, wordt de matras als gedraaid geregistreerd. Tags beheer je via Instellingen → Tags.",
+        "data": {
+          "nfc_tag": "NFC-tag"
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "side_a_head": "Kant A boven, label bij hoofdeinde",
+        "side_a_foot": "Kant A boven, label bij voeteneinde",
+        "side_b_foot": "Kant B boven, label bij voeteneinde",
+        "side_b_head": "Kant B boven, label bij hoofdeinde",
+        "head": "Label bij hoofdeinde",
+        "foot": "Label bij voeteneinde"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "rotation_due": {
+        "name": "Moet gedraaid worden"
+      }
+    },
+    "button": {
+      "mark_rotated": {
+        "name": "Gedraaid"
+      }
+    },
+    "date": {
+      "last_rotated": {
+        "name": "Laatst gedraaid"
+      }
+    },
+    "number": {
+      "rotation_interval": {
+        "name": "Draai-interval"
+      }
+    },
+    "select": {
+      "position": {
+        "name": "Positie",
+        "state": {
+          "side_a_head": "Kant A boven, label bij hoofdeinde",
+          "side_a_foot": "Kant A boven, label bij voeteneinde",
+          "side_b_foot": "Kant B boven, label bij voeteneinde",
+          "side_b_head": "Kant B boven, label bij hoofdeinde",
+          "head": "Label bij hoofdeinde",
+          "foot": "Label bij voeteneinde"
+        }
+      }
+    },
+    "sensor": {
+      "next_rotation": {
+        "name": "Volgende draaibeurt"
+      },
+      "days_until_rotation": {
+        "name": "Dagen tot draaien"
+      },
+      "next_position": {
+        "name": "Volgende positie",
+        "state": {
+          "side_a_head": "Kant A boven, label bij hoofdeinde",
+          "side_a_foot": "Kant A boven, label bij voeteneinde",
+          "side_b_foot": "Kant B boven, label bij voeteneinde",
+          "side_b_head": "Kant B boven, label bij hoofdeinde",
+          "head": "Label bij hoofdeinde",
+          "foot": "Label bij voeteneinde"
+        }
+      },
+      "next_action": {
+        "name": "Volgende handeling",
+        "state": {
+          "rotate": "Draai 180° (hoofdeinde ↔ voeteneinde)",
+          "flip": "Omkeren (andere kant boven)"
+        }
+      }
+    }
+  }
+}

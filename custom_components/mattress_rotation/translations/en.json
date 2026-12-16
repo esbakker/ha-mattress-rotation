@@ -1,0 +1,121 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add mattress",
+        "description": "Give the mattress a name, for example 'Master bedroom'.",
+        "data": {
+          "name": "Name",
+          "two_sided": "Two-sided (can be flipped)",
+          "interval_weeks": "Rotation interval (weeks)"
+        },
+        "data_description": {
+          "two_sided": "On: 4 positions (rotate and flip). Off: 2 positions (rotate only).",
+          "interval_weeks": "How many weeks between rotations."
+        }
+      },
+      "current": {
+        "title": "Current situation",
+        "description": "How is the mattress lying right now, and when was it last rotated?",
+        "data": {
+          "position": "Current position",
+          "last_rotated": "Last rotated",
+          "nfc_tag": "NFC tag"
+        },
+        "data_description": {
+          "nfc_tag": "Optional. Scanning this tag marks the mattress as rotated. Add tags under Settings → Tags."
+        }
+      }
+    },
+    "error": {
+      "name_empty": "Please enter a name."
+    },
+    "abort": {
+      "already_configured": "A mattress with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NFC tag",
+        "description": "Optional. Scanning this tag marks the mattress as rotated. Add tags under Settings → Tags.",
+        "data": {
+          "nfc_tag": "NFC tag"
+        }
+      }
+    }
+  },
+  "selector": {
+    "position": {
+      "options": {
+        "side_a_head": "Side A up, label at head end",
+        "side_a_foot": "Side A up, label at foot end",
+        "side_b_foot": "Side B up, label at foot end",
+        "side_b_head": "Side B up, label at head end",
+        "head": "Label at head end",
+        "foot": "Label at foot end"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "rotation_due": {
+        "name": "Rotation due"
+      }
+    },
+    "button": {
+      "mark_rotated": {
+        "name": "Mark as rotated"
+      }
+    },
+    "date": {
+      "last_rotated": {
+        "name": "Last rotated"
+      }
+    },
+    "number": {
+      "rotation_interval": {
+        "name": "Rotation interval"
+      }
+    },
+    "select": {
+      "position": {
+        "name": "Position",
+        "state": {
+          "side_a_head": "Side A up, label at head end",
+          "side_a_foot": "Side A up, label at foot end",
+          "side_b_foot": "Side B up, label at foot end",
+          "side_b_head": "Side B up, label at head end",
+          "head": "Label at head end",
+          "foot": "Label at foot end"
+        }
+      }
+    },
+    "sensor": {
+      "next_rotation": {
+        "name": "Next rotation"
+      },
+      "days_until_rotation": {
+        "name": "Days until rotation"
+      },
+      "next_position": {
+        "name": "Next position",
+        "state": {
+          "side_a_head": "Side A up, label at head end",
+          "side_a_foot": "Side A up, label at foot end",
+          "side_b_foot": "Side B up, label at foot end",
+          "side_b_head": "Side B up, label at head end",
+          "head": "Label at head end",
+          "foot": "Label at foot end"
+        }
+      },
+      "next_action": {
+        "name": "Next action",
+        "state": {
+          "rotate": "Rotate 180° (head ↔ foot)",
+          "flip": "Flip over (other side up)"
+        }
+      }
+    }
+  }
+}

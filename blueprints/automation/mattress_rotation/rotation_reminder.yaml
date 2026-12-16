@@ -1,0 +1,99 @@
+blueprint:
+  name: Mattress rotation reminder
+  description: >
+    Sends a notification every day at a set time while a mattress is due for
+    rotation, telling you what to do (rotate or flip). The notification has a
+    button that marks the mattress as rotated. Create one automation per mattress.
+  domain: automation
+  source_url: https://github.com/esbakker/ha-mattress-rotation/blob/main/blueprints/automation/mattress_rotation/rotation_reminder.yaml
+  input:
+    mattress:
+      name: Mattress
+      selector:
+        device:
+          filter:
+            - integration: mattress_rotation
+    notify_action:
+      name: Notify action
+      description: "The notify action to use, for example notify.mobile_app_my_phone"
+      selector:
+        text:
+    reminder_time:
+      name: Time
+      default: "10:00:00"
+      selector:
+        time:
+    title_text:
+      name: Notification title
+      default: "Time to rotate the mattress"
+      selector:
+        text:
+    button_text:
+      name: Button label
+      default: "Rotated ✔"
+      selector:
+        text:
+
+mode: single
+
+variables:
+  mattress: !input mattress
+  notify_action: !input notify_action
+  title_text: !input title_text
+  button_text: !input button_text
+  mattress_name: "{{ device_attr(mattress, 'name_by_user') or device_attr(mattress, 'name') }}"
+  entities: "{{ device_entities(mattress) }}"
+  # Entities are found by type/options, so this works in every language.
+  due_entity: "{{ entities | select('match', 'binary_sensor[.]') | first }}"
+  button_entity: "{{ entities | select('match', 'button[.]') | first }}"
+  action_entity: >
+    {{ entities | select('match', 'sensor[.]')
+       | select('is_state_attr', 'options', ['rotate', 'flip']) | first | default('') }}
+  position_entity: >
+    {{ (entities | select('match', 'sensor[.]') | list)
+       | reject('eq', action_entity)
+       | select('is_state_attr', 'device_class', 'enum') | first | default('') }}
+  action_id: "MATTRESS_ROTATED_{{ mattress }}"
+  notification_tag: "mattress_{{ mattress }}"
+
+triggers:
+  - trigger: time
+    at: !input reminder_time
+    id: reminder
+  - trigger: event
+    event_type: mobile_app_notification_action
+    id: rotated
+
+conditions:
+  - condition: template
+    value_template: >
+      {{ (trigger.id == 'reminder' and is_state(due_entity, 'on'))
+         or (trigger.id == 'rotated' and trigger.event.data.action == action_id) }}
+
+actions:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: reminder
+        sequence:
+          - action: "{{ notify_action }}"
+            data:
+              title: "🛏️ {{ title_text }}: {{ mattress_name }}"
+              message: "{{ state_translated(action_entity) }} → {{ state_translated(position_entity) }}"
+              data:
+                tag: "{{ notification_tag }}"
+                actions:
+                  - action: "{{ action_id }}"
+                    title: "{{ button_text }}"
+      - conditions:
+          - condition: trigger
+            id: rotated
+        sequence:
+          - action: button.press
+            target:
+              entity_id: "{{ button_entity }}"
+          - action: "{{ notify_action }}"
+            data:
+              message: clear_notification
+              data:
+                tag: "{{ notification_tag }}"
