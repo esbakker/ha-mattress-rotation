@@ -97,7 +97,7 @@ class MattressRotationConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         options = positions(self._data[CONF_TWO_SIDED])
         if user_input is not None:
-            self._data[CONF_POSITION] = options.index(user_input[CONF_POSITION])
+            self._data[CONF_POSITION] = user_input[CONF_POSITION]
             self._data[CONF_LAST_ROTATED] = user_input[CONF_LAST_ROTATED]
             entry_options = {}
             if user_input.get(CONF_NFC_TAG):

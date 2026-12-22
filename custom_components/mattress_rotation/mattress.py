@@ -27,6 +27,7 @@ from .const import (
     NFC_COOLDOWN,
     STORAGE_VERSION,
     actions,
+    legacy_position,
     positions,
 )
 
@@ -55,11 +56,15 @@ class Mattress:
         data = await self._store.async_load()
         if data is None:
             data = {
-                "position_index": self.entry.data.get(CONF_POSITION, 0),
+                "position": self.entry.data.get(CONF_POSITION, 0),
                 "last_rotated": self.entry.data.get(CONF_LAST_ROTATED),
                 "interval_weeks": self.entry.data.get(CONF_INTERVAL, DEFAULT_INTERVAL),
             }
-        self.position_index = int(data.get("position_index", 0)) % len(self.positions)
+        position = data.get("position", data.get("position_index", 0))
+        if not isinstance(position, str):
+            # Version 1.0.0 stored an index into a different order.
+            position = legacy_position(self.two_sided, int(position))
+        self.position_index = self.positions.index(position)
         last = data.get("last_rotated")
         self.last_rotated = date.fromisoformat(last) if last else None
         rotated_at = data.get("rotated_at")
@@ -80,7 +85,7 @@ class Mattress:
     async def _async_save(self) -> None:
         await self._store.async_save(
             {
-                "position_index": self.position_index,
+                "position": self.position,
                 "last_rotated": self.last_rotated.isoformat()
                 if self.last_rotated
                 else None,

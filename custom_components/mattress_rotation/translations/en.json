@@ -10,7 +10,7 @@
           "interval_weeks": "Rotation interval (weeks)"
         },
         "data_description": {
-          "two_sided": "On: 4 positions (rotate and flip). Off: 2 positions (rotate only).",
+          "two_sided": "On: 4 positions (flip every time, swap head and foot every other time). Off: 2 positions (rotate only).",
           "interval_weeks": "How many weeks between rotations."
         }
       },
@@ -113,7 +113,8 @@
         "name": "Next action",
         "state": {
           "rotate": "Rotate 180° (head ↔ foot)",
-          "flip": "Flip over (other side up)"
+          "flip": "Flip over (head end stays at the head)",
+          "flip_and_rotate": "Flip over and swap head ↔ foot"
         }
       }
     }

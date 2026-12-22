@@ -6,13 +6,13 @@ Keep track of when, and how, to rotate your mattresses. Add as many mattresses a
 
 ## Rotation schedule
 
-**Two-sided mattress** – 4 positions. Every step alternates between rotating and flipping, so each position is used once per cycle:
+**Two-sided mattress** – 4 positions. You flip the mattress every time, and every other time you also swap the head and foot ends, so each position is used once per cycle:
 
 | From | Action | To |
 |---|---|---|
-| Side A up, label at head end | Rotate 180° | Side A up, label at foot end |
-| Side A up, label at foot end | Flip over | Side B up, label at foot end |
-| Side B up, label at foot end | Rotate 180° | Side B up, label at head end |
+| Side A up, label at head end | Flip over and swap head ↔ foot | Side B up, label at foot end |
+| Side B up, label at foot end | Flip over | Side A up, label at foot end |
+| Side A up, label at foot end | Flip over and swap head ↔ foot | Side B up, label at head end |
 | Side B up, label at head end | Flip over | Side A up, label at head end |
 
 **One-sided mattress** (for example with a comfort layer) – 2 positions, rotate only.
@@ -47,7 +47,7 @@ The NFC tag can be changed later via **Configure** on the mattress.
 | Number **Rotation interval** | Weeks between rotations |
 | Sensor **Next rotation** | Date of the next rotation |
 | Sensor **Days until rotation** | Negative when overdue |
-| Sensor **Next action** | `rotate` or `flip` |
+| Sensor **Next action** | `flip` or `flip_and_rotate` (two-sided), `rotate` (one-sided) |
 | Sensor **Next position** | Position after the next rotation |
 | Binary sensor **Rotation due** | On when the mattress should be rotated |
 
@@ -66,7 +66,7 @@ Write and name tags under **Settings → Tags**.
 Sends a daily notification while a mattress is due, for example:
 
 > 🛏️ Time to rotate the mattress: Master bedroom
-> Flip over (other side up) → Side B up, label at foot end
+> Flip over and swap head ↔ foot → Side B up, label at foot end
 > **[Rotated ✔]**
 
 Pick the mattress and your notify action (for example `notify.mobile_app_my_phone`). Create one automation per mattress. The notification text follows your Home Assistant language.

@@ -10,7 +10,7 @@
           "interval_weeks": "Draai-interval (weken)"
         },
         "data_description": {
-          "two_sided": "Aan: 4 posities (draaien en omkeren). Uit: 2 posities (alleen draaien).",
+          "two_sided": "Aan: 4 posities (elke keer omkeren, om de keer ook hoofd- en voeteneinde wisselen). Uit: 2 posities (alleen draaien).",
           "interval_weeks": "Om de hoeveel weken de matras gedraaid moet worden."
         }
       },
@@ -113,7 +113,8 @@
         "name": "Volgende handeling",
         "state": {
           "rotate": "Draai 180° (hoofdeinde ↔ voeteneinde)",
-          "flip": "Omkeren (andere kant boven)"
+          "flip": "Omkeren (hoofdeinde blijft aan het hoofd)",
+          "flip_and_rotate": "Omkeren en hoofdeinde ↔ voeteneinde wisselen"
         }
       }
     }

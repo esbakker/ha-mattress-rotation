@@ -2,7 +2,7 @@ blueprint:
   name: Mattress rotation reminder
   description: >
     Sends a notification every day at a set time while a mattress is due for
-    rotation, telling you what to do (rotate or flip). The notification has a
+    rotation, telling you what to do (flip, rotate or both). The notification has a
     button that marks the mattress as rotated. Create one automation per mattress.
   domain: automation
   source_url: https://github.com/esbakker/ha-mattress-rotation/blob/main/blueprints/automation/mattress_rotation/rotation_reminder.yaml
@@ -47,8 +47,8 @@ variables:
   due_entity: "{{ entities | select('match', 'binary_sensor[.]') | first }}"
   button_entity: "{{ entities | select('match', 'button[.]') | first }}"
   action_entity: >
-    {{ entities | select('match', 'sensor[.]')
-       | select('is_state_attr', 'options', ['rotate', 'flip']) | first | default('') }}
+    {% for e in entities if e.startswith('sensor.')
+       and 'rotate' in (state_attr(e, 'options') or []) %}{{ e }}{% endfor %}
   position_entity: >
     {{ (entities | select('match', 'sensor[.]') | list)
        | reject('eq', action_entity)

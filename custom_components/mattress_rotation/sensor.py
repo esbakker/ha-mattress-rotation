@@ -10,7 +10,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import MattressConfigEntry
-from .const import ACTION_FLIP, ACTION_ROTATE
+from .const import ACTION_FLIP, ACTION_FLIP_AND_ROTATE, ACTION_ROTATE
 from .entity import MattressEntity
 
 
@@ -65,7 +65,7 @@ class NextPosition(MattressEntity, SensorEntity):
 
 class NextAction(MattressEntity, SensorEntity):
     _attr_device_class = SensorDeviceClass.ENUM
-    _attr_options = [ACTION_ROTATE, ACTION_FLIP]
+    _attr_options = [ACTION_ROTATE, ACTION_FLIP, ACTION_FLIP_AND_ROTATE]
 
     def __init__(self, entry: MattressConfigEntry) -> None:
         super().__init__(entry, "next_action")

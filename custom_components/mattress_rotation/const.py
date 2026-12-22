@@ -28,17 +28,33 @@ NFC_COOLDOWN = timedelta(hours=12)
 
 ACTION_ROTATE = "rotate"
 ACTION_FLIP = "flip"
+ACTION_FLIP_AND_ROTATE = "flip_and_rotate"
 
-# Two-sided mattress: 4 positions. Every step alternates rotating and
-# flipping, so all four positions are visited once per cycle.
+# Two-sided mattress: 4 positions. Every step flips the mattress, and every
+# other step also swaps the head and foot ends, so all four positions are
+# visited once per cycle.
 POSITIONS_TWO_SIDED: list[str] = [
+    "side_a_head",
+    "side_b_foot",
+    "side_a_foot",
+    "side_b_head",
+]
+# ACTIONS[i] = what to do to go from position i to position i + 1.
+ACTIONS_TWO_SIDED: list[str] = [
+    ACTION_FLIP_AND_ROTATE,
+    ACTION_FLIP,
+    ACTION_FLIP_AND_ROTATE,
+    ACTION_FLIP,
+]
+
+# Version 1.0.0 stored the position as an index into this order. Only used to
+# convert that data; never change it.
+LEGACY_POSITIONS_TWO_SIDED: list[str] = [
     "side_a_head",
     "side_a_foot",
     "side_b_foot",
     "side_b_head",
 ]
-# ACTIONS[i] = what to do to go from position i to position i + 1.
-ACTIONS_TWO_SIDED: list[str] = [ACTION_ROTATE, ACTION_FLIP, ACTION_ROTATE, ACTION_FLIP]
 
 # One-sided mattress (e.g. with a comfort layer): rotate only.
 POSITIONS_ONE_SIDED: list[str] = ["head", "foot"]
@@ -50,6 +66,12 @@ ALL_POSITIONS: list[str] = POSITIONS_TWO_SIDED + POSITIONS_ONE_SIDED
 def positions(two_sided: bool) -> list[str]:
     """Return the positions for the mattress type."""
     return POSITIONS_TWO_SIDED if two_sided else POSITIONS_ONE_SIDED
+
+
+def legacy_position(two_sided: bool, index: int) -> str:
+    """Return the position for an index stored by version 1.0.0."""
+    order = LEGACY_POSITIONS_TWO_SIDED if two_sided else POSITIONS_ONE_SIDED
+    return order[index % len(order)]
 
 
 def actions(two_sided: bool) -> list[str]:

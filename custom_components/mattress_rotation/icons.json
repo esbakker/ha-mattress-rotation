@@ -24,7 +24,7 @@
       "next_position": { "default": "mdi:bed" },
       "next_action": {
         "default": "mdi:rotate-3d-variant",
-        "state": { "rotate": "mdi:rotate-3d-variant", "flip": "mdi:flip-vertical" }
+        "state": { "rotate": "mdi:rotate-3d-variant", "flip": "mdi:flip-horizontal", "flip_and_rotate": "mdi:flip-vertical" }
       }
     }
   }
